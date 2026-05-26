@@ -5,8 +5,8 @@
 
 // ─── STATE ────────────────────────────────────────────────────────────────────
 const state = {
-  apiKey: 'AIzaSyCPgT7a3J969BsfSIVdQP4wXqB4K9pRD-o',
-  model: 'gemini-2.0-flash',
+  apiKey: 
+  model: 
   provider: 'gemini',       // 'gemini' | 'custom'
   customEndpoint: '',
   customApiKey: '',
