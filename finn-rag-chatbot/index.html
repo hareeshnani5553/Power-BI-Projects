@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FINN — Financial Intelligence & Narrative Navigator</title>
+  <link rel="stylesheet" href="index.css">
+  
+  <!-- SEO & UI Identifiers -->
+  <meta name="description" content="FINN is an expert RAG chatbot designed to analyze Power BI financials dataset covering sales, profit, COGS, discounts and performance across countries, segments, and products.">
+  <meta name="theme-color" content="#0a0e1a">
+</head>
+<body>
+  <div class="app-layout">
+    
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      
+      <!-- Brand Header -->
+      <div class="brand">
+        <div class="brand-logo">
+          <div class="brand-icon">📈</div>
+          <div class="brand-name">FINN</div>
+        </div>
+        <div class="brand-tagline">Financial Narrative Navigator</div>
+      </div>
+      
+      <!-- live KPIs -->
+      <div class="kpi-grid">
+        <div class="kpi-card" id="kpi-card-gross">
+          <div class="kpi-label">Gross Sales</div>
+          <div class="kpi-value" id="kpi-gross-sales">-</div>
+        </div>
+        <div class="kpi-card" id="kpi-card-profit">
+          <div class="kpi-label">Net Profit</div>
+          <div class="kpi-value" id="kpi-net-profit">-</div>
+        </div>
+        <div class="kpi-card" id="kpi-card-margin">
+          <div class="kpi-label">Profit Margin</div>
+          <div class="kpi-value" id="kpi-margin">-</div>
+        </div>
+        <div class="kpi-card" id="kpi-card-units">
+          <div class="kpi-label">Units Sold</div>
+          <div class="kpi-value" id="kpi-units">-</div>
+        </div>
+      </div>
+      
+      <!-- Settings Panel -->
+      <button class="settings-toggle" id="settings-toggle">
+        <span class="icon">⚙️</span>
+        <span>Settings & API Configuration</span>
+      </button>
+      
+      <div class="settings-panel" id="settings-panel">
+        <div class="settings-inner">
+          <label for="provider-select">API Provider</label>
+          <select id="provider-select">
+            <option value="gemini">Google AI Studio (Gemini)</option>
+            <option value="custom">Custom (Groq / OpenRouter / etc.)</option>
+          </select>
+          
+          <!-- Gemini Options -->
+          <div id="gemini-settings">
+            <label for="gemini-key">Gemini API Key</label>
+            <input type="password" id="gemini-key" placeholder="AIzaSy...">
+            
+            <label for="gemini-model">Gemini Model</label>
+            <select id="gemini-model">
+              <option value="gemini-1.5-flash">gemini-1.5-flash</option>
+              <option value="gemini-2.5-flash" selected>gemini-2.5-flash</option>
+              <option value="gemini-1.5-pro">gemini-1.5-pro</option>
+            </select>
+          </div>
+          
+          <!-- Custom Options -->
+          <div id="custom-settings" style="display: none;">
+            <label for="custom-endpoint">API Endpoint URL</label>
+            <input type="text" id="custom-endpoint" placeholder="https://api.groq.com/openai/v1/chat/completions">
+            
+            <label for="custom-api-key">API Key</label>
+            <input type="password" id="custom-api-key" placeholder="gsk_... or sk-or-...">
+            
+            <label for="custom-model">Model Identifier</label>
+            <input type="text" id="custom-model" value="meta-llama/llama-3.3-70b-instruct" placeholder="llama-3.3-70b">
+          </div>
+        </div>
+      </div>
+      
+      <!-- Suggested Questions -->
+      <div class="suggestions-header">Quick Analysis Templates</div>
+      <div class="suggestion-list" id="suggestion-list">
+        <!-- populated dynamically -->
+      </div>
+      
+    </aside>
+    
+    <!-- RIGHT CHAT PANEL -->
+    <main class="chat-main">
+      
+      <!-- Header -->
+      <header class="chat-header">
+        <div class="chat-header-left">
+          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle Sidebar">☰</button>
+          <h1 class="chat-title">Claude test.pbix Analyst Assistant</h1>
+        </div>
+        <div class="chat-header-right" style="display: flex; align-items: center; gap: 10px;">
+          <button id="pip-btn" class="pip-btn" title="Float chat window on top of Power BI Desktop" style="display: none;">📌 Float Chat</button>
+          <div class="model-badge" id="model-badge">gemini-2.5-flash</div>
+        </div>
+      </header>
+      
+      <!-- Messages List -->
+      <div class="chat-messages" id="chat-messages">
+        <!-- welcome and conversation messages injected here -->
+      </div>
+      
+      <!-- Loading Dots -->
+      <div class="loading-indicator" id="loading-indicator">
+        <div class="loading-dots">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div>FINN is querying financials.json and reasoning...</div>
+      </div>
+      
+      <!-- Input Area -->
+      <div class="chat-input-area">
+        <div class="chat-input-wrapper">
+          <textarea id="chat-input" placeholder="Ask FINN about sales, profit margins, discounts, or segments..." aria-label="Type your message"></textarea>
+          <button class="send-btn" id="send-btn" aria-label="Send Message">➤</button>
+        </div>
+        <div class="input-hint">Cites financials table [DB: financials]. Structured retrieval aggregates are evaluated locally.</div>
+      </div>
+      
+    </main>
+    
+  </div>
+  
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="rag.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
